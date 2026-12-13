@@ -1,0 +1,92 @@
+/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma "Links" 238:2309 · Type=Subtle Link|Legal Link · Size=Small|Medium · Icon=On|Off · State=Default|Focus. */
+.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing);
+  background: transparent;
+  line-height: normal;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Type — 색만 가른다. Subtle Link 238:2310 · 238:2325, Legal Link 238:2329. */
+.ds-link--subtle {
+  color: var(--color-text);
+}
+
+.ds-link--legal {
+  color: var(--color-info);
+}
+
+/* Size=Small (238:2310 · 238:2329) — Body Copy/12pt Semibold Underlined. */
+.ds-link--sm {
+  font-family: var(--font-type-body-copy-12pt-semibold-underlined);
+  font-size: var(--text-type-body-copy-12pt-semibold-underlined);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold-underlined);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold-underlined);
+  text-decoration: underline;
+}
+
+/* Size=Medium (238:2325 · 238:2314) — Body Copy/14pt Semibold, no underline. */
+.ds-link--md {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+}
+
+/* State=Focus — the ring surrounds the link's own box (label plus arrow) with 2px of space on every
+   side, and an outline does not move the layout. Figma draws no Hover, Pressed or Visited variant,
+   so there is no rule for them. */
+
+/* Small · Subtle Link (238:2312) — 1.5px #222222, 4px radius, outer edge 2px from the label. */
+.ds-link--subtle.ds-link--sm:focus-visible {
+  outline: calc(var(--spacing) * 0.375) solid var(--color-focus-ring);
+  outline-offset: calc(var(--spacing) * 0.125);
+  border-radius: var(--radius-sm);
+}
+
+/* Medium · Subtle Link (238:2327, and 238:2319 with the arrow inside the same box) — 2px #222222, 4px radius. */
+.ds-link--subtle.ds-link--md:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-focus-ring);
+  outline-offset: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* Legal Link (238:2331) — 2px #004CC4, 2px radius. */
+.ds-link--legal:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-info);
+  outline-offset: 0;
+  border-radius: calc(var(--spacing) * 0.5);
+}
+
+/* Icon=On (238:2314 · 238:2319) — 16×16 arrow, 4px after the label. */
+.ds-link__icon {
+  display: block;
+  overflow: visible;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* No Figma specimen: the adopted starter behaviour stays — muted, not underlined, no href. */
+.ds-link--disabled {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.ds-link__external {
+  flex: none;
+}
+
+.ds-link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

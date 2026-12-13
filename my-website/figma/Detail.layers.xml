@@ -1,0 +1,439 @@
+<frame id="4:2612" name="Detail" x="1104" y="3851" width="1280" height="2089">
+  <frame id="4:2613" name="Container" x="0" y="0" width="1280" height="2089">
+    <frame id="4:2614" name="Header - Top Navigation Shell with Compact Search" x="0" y="0" width="1280" height="81">
+      <frame id="4:2615" name="Container" x="0" y="0" width="1280" height="80">
+        <frame id="4:2616" name="Link - Airbnb Home" x="40" y="24" width="99.2300033569336" height="32">
+          <frame id="4:2617" name="SVG" x="0" y="0" width="32" height="32" />
+          <frame id="4:2619" name="Container" x="40" y="2" width="59.22999954223633" height="28">
+            <text id="4:2620" name="Text" x="0" y="0" width="59.22999954223633" height="28" />
+          </frame>
+        </frame>
+        <frame id="4:2621" name="Compact Header Searchbar" x="396.07000732421875" y="17" width="317.4700012207031" height="46">
+          <frame id="4:2622" name="VerticalBorder" x="17" y="14" width="71.33999633789062" height="18">
+            <text id="4:2623" name="Text" x="0" y="0" width="62.34000015258789" height="18" />
+          </frame>
+          <frame id="4:2624" name="VerticalBorder" x="96.33999633789062" y="14" width="68.12999725341797" height="18">
+            <text id="4:2625" name="Text" x="0" y="0" width="59.130001068115234" height="18" />
+          </frame>
+          <frame id="4:2626" name="Input - Search destinations" x="172.47000122070312" y="13" width="96" height="20">
+            <frame id="4:2627" name="Container" x="0" y="1" width="82" height="18">
+              <text id="4:2628" name="Text" x="0" y="0" width="72.69999694824219" height="18" />
+            </frame>
+            <frame id="4:2629" name="Container" x="0" y="0" width="96" height="20">
+              <frame id="4:2630" name="Container" x="0" y="0" width="82" height="20" />
+              <frame id="4:2631" name="Margin" x="82" y="5" width="14" height="10" />
+            </frame>
+          </frame>
+          <frame id="4:2632" name="Button - Submit search" x="276.4700012207031" y="7" width="32" height="32">
+            <frame id="4:2633" name="Container" x="8" y="8" width="16" height="16">
+              <vector id="4:2634" name="Icon" x="0" y="0" width="16" height="16" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4:2635" name="Nav - Account and host navigation" x="970.3800048828125" y="19" width="269.6300048828125" height="42">
+          <frame id="4:2636" name="Link" x="0" y="4" width="123.62999725341797" height="34">
+            <frame id="4:2637" name="Container" x="16" y="8" width="91.62999725341797" height="18">
+              <text id="4:2638" name="Text" x="0" y="0" width="91.62999725341797" height="18" />
+            </frame>
+          </frame>
+          <frame id="4:2639" name="Button - Language and currency" x="139.6300048828125" y="1" width="40" height="40">
+            <frame id="4:2640" name="Container" x="12" y="12" width="16" height="16">
+              <vector id="4:2641" name="Icon" x="0" y="0" width="16" height="16" />
+            </frame>
+          </frame>
+          <frame id="4:2642" name="Button - Open user menu" x="195.6300048828125" y="0" width="74" height="42">
+            <frame id="4:2643" name="Container" x="13" y="13" width="16" height="16">
+              <vector id="4:2644" name="Icon" x="0" y="0" width="16" height="16" />
+            </frame>
+            <frame id="4:2645" name="Background" x="37" y="7" width="28" height="28">
+              <frame id="4:2646" name="Container" x="7.5" y="7.5" width="13" height="13">
+                <vector id="4:2647" name="Icon" x="-0.010000228881835938" y="0" width="13.020000457763672" height="13" />
+              </frame>
+              <rounded-rectangle id="4:2648" name="Background+Border" x="20" y="-2" width="10" height="10" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4:2649" name="Main" x="0" y="81" width="1280" height="1704">
+      <frame id="4:2650" name="Section - Listing Title &amp; Actions" x="40" y="32" width="1200" height="440">
+        <frame id="4:2651" name="Container" x="0" y="0" width="1200" height="40">
+          <frame id="4:2652" name="Heading 1" x="0" y="0" width="416.6700134277344" height="40">
+            <text id="4:2653" name="Text" x="0" y="0" width="416.6700134277344" height="40" />
+          </frame>
+          <frame id="4:2654" name="Container" x="1050.93994140625" y="4" width="149.05999755859375" height="32">
+            <frame id="4:2655" name="Button" x="0" y="0" width="73.72000122070312" height="32">
+              <frame id="4:2656" name="Container" x="9" y="8" width="16" height="16">
+                <vector id="4:2657" name="Icon" x="0" y="0" width="16" height="16" />
+              </frame>
+              <frame id="4:2658" name="Container" x="29" y="7" width="35.720001220703125" height="18">
+                <text id="4:2659" name="Text" x="0" y="0" width="35.720001220703125" height="18" />
+              </frame>
+            </frame>
+            <frame id="4:2660" name="Button" x="81.72000122070312" y="0" width="67.33999633789062" height="32">
+              <frame id="4:2661" name="Container" x="9" y="8" width="16" height="16">
+                <vector id="4:2662" name="Icon" x="0" y="0" width="16" height="16" />
+              </frame>
+              <frame id="4:2663" name="Container" x="29" y="7" width="29.34000015258789" height="18">
+                <text id="4:2664" name="Text" x="0" y="0" width="29.34000015258789" height="18" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4:2665" name="5-Photo Bento Gallery" x="0" y="56" width="1200" height="384">
+          <frame id="4:2666" name="Warm oak dining room with paper lantern and indoor bamboo" x="0" y="0" width="596" height="384" />
+          <frame id="4:2667" name="Wooden lattice sliding doors and hallway" x="604" y="0" width="294" height="188" />
+          <frame id="4:2668" name="Sunlit living corner with sheer linen curtains" x="906" y="0" width="294" height="188" />
+          <frame id="4:2669" name="Primary bedroom with queen bed" x="604" y="196" width="294" height="188" />
+          <frame id="4:2670" name="Button" x="1029.81005859375" y="332" width="154.19000244140625" height="36">
+            <frame id="4:2671" name="Container" x="17" y="10" width="16" height="16">
+              <vector id="4:2672" name="Icon" x="0" y="0" width="16" height="16" />
+            </frame>
+            <frame id="4:2673" name="Container" x="41" y="9" width="96.19000244140625" height="18">
+              <text id="4:2674" name="Text" x="0" y="0" width="96.19000244140625" height="18" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4:2675" name="Section - Two-Column Detail &amp; Sticky Booking Card" x="40" y="504" width="1200" height="1168">
+        <frame id="4:2676" name="Left Column" x="0" y="0" width="686.6666870117188" height="1168">
+          <frame id="4:2677" name="HorizontalBorder" x="0" y="0" width="686.6666870117188" height="85">
+            <frame id="4:2678" name="Heading 2" x="0" y="0" width="686.6666870117188" height="32">
+              <text id="4:2679" name="Entire home in Gangneung-si, South Korea" x="0" y="0" width="686.6666870117188" height="32" />
+            </frame>
+            <frame id="4:2680" name="Container" x="0" y="36" width="686.6666870117188" height="24">
+              <text id="4:2681" name="4 guests · 2 bedrooms · 2 beds · 2 bathrooms" x="0" y="0" width="686.6666870117188" height="24" />
+            </frame>
+          </frame>
+          <frame id="4:2682" name="Guest Favourite Badge" x="0" y="117" width="686.6666870117188" height="94">
+            <frame id="4:2683" name="Container" x="25" y="25" width="433.7799987792969" height="44">
+              <frame id="4:2684" name="Container" x="0" y="6" width="32" height="32">
+                <text id="4:2685" name="Text" x="0" y="0" width="31.75" height="32" />
+              </frame>
+              <frame id="4:2686" name="Container" x="48" y="0" width="385.7799987792969" height="44">
+                <frame id="4:2687" name="Container" x="0" y="0" width="385.7799987792969" height="24">
+                  <text id="4:2688" name="Text" x="0" y="0" width="115.5" height="24" />
+                </frame>
+                <frame id="4:2689" name="Container" x="0" y="24" width="385.7799987792969" height="20">
+                  <text id="4:2690" name="Text" x="0" y="0" width="385.7799987792969" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2691" name="Container" x="504.42669677734375" y="25" width="157.22999572753906" height="44">
+              <frame id="4:2692" name="VerticalBorder" x="0" y="0" width="86" height="44">
+                <frame id="4:2693" name="Container" x="9.024999618530273" y="0" width="42.95000076293945" height="28">
+                  <text id="4:2694" name="Text" x="0" y="0" width="42.95000076293945" height="28" />
+                </frame>
+                <frame id="4:2695" name="5 out of 5 stars" x="0" y="28" width="61" height="16">
+                  <text id="4:2696" name="Text" x="0" y="0" width="61" height="16" />
+                </frame>
+              </frame>
+              <frame id="4:2697" name="Container" x="110" y="0" width="47.22999954223633" height="44">
+                <frame id="4:2698" name="Container" x="5.614999771118164" y="0" width="36" height="28">
+                  <text id="4:2699" name="Text" x="0" y="0" width="36" height="28" />
+                </frame>
+                <frame id="4:2700" name="Container" x="0" y="28" width="47.22999954223633" height="16">
+                  <text id="4:2701" name="Text" x="0" y="0" width="47.22999954223633" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="4:2702" name="List - Highlights" x="0" y="243" width="686.6666870117188" height="273">
+            <frame id="4:2703" name="Item" x="0" y="0" width="686.6666870117188" height="44">
+              <frame id="4:2704" name="Margin" x="0" y="0" width="20" height="22">
+                <frame id="4:2705" name="Container" x="0" y="2" width="20" height="20">
+                  <vector id="4:2706" name="Icon" x="0" y="0" width="20" height="20" />
+                </frame>
+              </frame>
+              <frame id="4:2707" name="Container" x="36" y="0" width="423.0899963378906" height="44">
+                <frame id="4:2708" name="Container" x="0" y="0" width="423.0899963378906" height="24">
+                  <text id="4:2709" name="Text" x="0" y="0" width="133.77999877929688" height="24" />
+                </frame>
+                <frame id="4:2710" name="Container" x="0" y="24" width="423.0899963378906" height="20">
+                  <text id="4:2711" name="Text" x="0" y="0" width="423.0899963378906" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2712" name="Item" x="0" y="68" width="686.6666870117188" height="44">
+              <frame id="4:2713" name="Margin" x="0" y="0" width="20" height="22">
+                <frame id="4:2714" name="Container" x="0" y="2" width="20" height="20">
+                  <vector id="4:2715" name="Icon" x="0" y="0" width="20" height="20" />
+                </frame>
+              </frame>
+              <frame id="4:2716" name="Container" x="36" y="0" width="551.47998046875" height="44">
+                <frame id="4:2717" name="Container" x="0" y="0" width="551.47998046875" height="24">
+                  <text id="4:2718" name="Text" x="0" y="0" width="143.75" height="24" />
+                </frame>
+                <frame id="4:2719" name="Container" x="0" y="24" width="551.47998046875" height="20">
+                  <text id="4:2720" name="Text" x="0" y="0" width="551.47998046875" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2721" name="Item" x="0" y="136" width="686.6666870117188" height="44">
+              <frame id="4:2722" name="Margin" x="0" y="0" width="20" height="22">
+                <frame id="4:2723" name="Container" x="0" y="2" width="20" height="20">
+                  <vector id="4:2724" name="Icon" x="0" y="0" width="20" height="20" />
+                </frame>
+              </frame>
+              <frame id="4:2725" name="Container" x="36" y="0" width="540.3300170898438" height="44">
+                <frame id="4:2726" name="Container" x="0" y="0" width="540.3300170898438" height="24">
+                  <text id="4:2727" name="Text" x="0" y="0" width="233.8300018310547" height="24" />
+                </frame>
+                <frame id="4:2728" name="Container" x="0" y="24" width="540.3300170898438" height="20">
+                  <text id="4:2729" name="Text" x="0" y="0" width="540.3300170898438" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2730" name="Item" x="0" y="204" width="686.6666870117188" height="44">
+              <frame id="4:2731" name="Margin" x="0" y="0" width="20" height="22">
+                <frame id="4:2732" name="Container" x="0" y="2" width="20" height="20">
+                  <vector id="4:2733" name="Icon" x="0" y="0" width="20" height="20" />
+                </frame>
+              </frame>
+              <frame id="4:2734" name="Container" x="36" y="0" width="576.530029296875" height="44">
+                <frame id="4:2735" name="Container" x="0" y="0" width="576.530029296875" height="24">
+                  <text id="4:2736" name="Text" x="0" y="0" width="217.8800048828125" height="24" />
+                </frame>
+                <frame id="4:2737" name="Container" x="0" y="24" width="576.530029296875" height="20">
+                  <text id="4:2738" name="Text" x="0" y="0" width="576.530029296875" height="20" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="4:2739" name="Host Block" x="0" y="548" width="686.6666870117188" height="81">
+            <frame id="4:2740" name="Portrait of Superhost Jun-gu" x="0" y="0" width="56" height="56" />
+            <frame id="4:2741" name="Container" x="72" y="6" width="170.6699981689453" height="44">
+              <frame id="4:2742" name="Container" x="0" y="0" width="170.6699981689453" height="24">
+                <text id="4:2743" name="Text" x="0" y="0" width="131.58999633789062" height="24" />
+              </frame>
+              <frame id="4:2744" name="Container" x="0" y="24" width="170.6699981689453" height="20">
+                <text id="4:2745" name="Text" x="0" y="0" width="170.6699981689453" height="20" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="4:2746" name="Translation Notice &amp; Description" x="0" y="661" width="686.6666870117188" height="187">
+            <frame id="4:2747" name="Background+Border" x="0" y="0" width="686.6666870117188" height="46">
+              <frame id="4:2748" name="Container" x="17" y="13" width="286.0299987792969" height="20">
+                <text id="4:2749" name="Text" x="0" y="0" width="286.0299987792969" height="20" />
+              </frame>
+              <frame id="4:2750" name="Button" x="586.9466552734375" y="14" width="82.72000122070312" height="18">
+                <text id="4:2751" name="Text" x="0" y="0" width="82.72000122070312" height="18" />
+              </frame>
+            </frame>
+            <frame id="4:2752" name="Container" x="0" y="62" width="686.6666870117188" height="48">
+              <text id="4:2753" name="This is Stay 2572, located on the way to Anmok Coffee Street. We provide a complete, calm rest for our guests in a private 40-pyeong space curated for up to 4 people." x="0" y="0" width="686.6666870117188" height="48" />
+            </frame>
+            <frame id="4:2754" name="Container" x="0" y="126" width="686.6666870117188" height="36">
+              <frame id="4:2755" name="Button" x="0" y="0" width="103.08999633789062" height="36">
+                <text id="4:2756" name="Text" x="17" y="9" width="69.08999633789062" height="18" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="4:2757" name="Where You&#39;ll Sleep" x="0" y="880" width="686.6666870117188" height="288">
+            <frame id="4:2758" name="Heading 3" x="0" y="0" width="686.6666870117188" height="28">
+              <text id="4:2759" name="Where you&#39;ll sleep" x="0" y="0" width="686.6666870117188" height="28" />
+            </frame>
+            <frame id="4:2760" name="Container" x="0" y="44" width="686.6666870117188" height="244">
+              <frame id="4:2761" name="Article" x="0" y="0" width="335.3333435058594" height="244">
+                <frame id="4:2762" name="Bedroom 1 with 1 queen bed" x="0" y="0" width="335.3333435058594" height="192" />
+                <frame id="4:2763" name="Container" x="0" y="200" width="335.3333435058594" height="44">
+                  <frame id="4:2764" name="Container" x="0" y="0" width="335.3333435058594" height="24">
+                    <text id="4:2765" name="Bedroom 1" x="0" y="0" width="335.3333435058594" height="24" />
+                  </frame>
+                  <frame id="4:2766" name="Container" x="0" y="24" width="335.3333435058594" height="20">
+                    <text id="4:2767" name="1 queen bed" x="0" y="0" width="335.3333435058594" height="20" />
+                  </frame>
+                </frame>
+              </frame>
+              <frame id="4:2768" name="Article" x="351.3333435058594" y="0" width="335.3333435058594" height="244">
+                <frame id="4:2769" name="Bedroom 2 with 1 queen bed" x="0" y="0" width="335.3333435058594" height="192" />
+                <frame id="4:2770" name="Container" x="0" y="200" width="335.3333435058594" height="44">
+                  <frame id="4:2771" name="Container" x="0" y="0" width="335.3333435058594" height="24">
+                    <text id="4:2772" name="Bedroom 2" x="0" y="0" width="335.3333435058594" height="24" />
+                  </frame>
+                  <frame id="4:2773" name="Container" x="0" y="24" width="335.3333435058594" height="20">
+                    <text id="4:2774" name="1 queen bed" x="0" y="0" width="335.3333435058594" height="20" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4:2775" name="Aside - Right Sticky Booking Card" x="718.6666870117188" y="0" width="481.3332824707031" height="556">
+          <frame id="4:2776" name="Article" x="0" y="0" width="481.3332824707031" height="522">
+            <rounded-rectangle id="4:2777" name="Article:shadow" x="0" y="0" width="481.3299865722656" height="522" />
+            <frame id="4:2778" name="Header" x="25" y="25" width="431.3332824707031" height="32">
+              <frame id="4:2779" name="Paragraph" x="0" y="0" width="148.75999450683594" height="32">
+                <text id="4:2780" name="Text" x="0" y="4" width="48.95000076293945" height="28" />
+                <text id="4:2781" name="Text" x="52.95000076293945" y="0" width="58.13999938964844" height="32" />
+                <text id="4:2782" name="Text" x="115.08999633789062" y="11" width="33.66999816894531" height="20" />
+              </frame>
+              <text id="4:2783" name="Text" x="302.3699951171875" y="11" width="128.9499969482422" height="20" />
+            </frame>
+            <frame id="4:2784" name="Check-in / Checkout / Guests Grid" x="25" y="73" width="431.3332824707031" height="123">
+              <frame id="4:2785" name="HorizontalBorder" x="1" y="1" width="429.3332824707031" height="61">
+                <frame id="4:2786" name="VerticalBorder" x="0" y="0" width="214.67164611816406" height="60">
+                  <frame id="4:2787" name="Label" x="12" y="12" width="189.67164611816406" height="16">
+                    <text id="4:2788" name="CHECK-IN" x="0" y="0" width="189.67164611816406" height="16" />
+                  </frame>
+                  <frame id="4:2789" name="Input" x="12" y="28" width="189.67164611816406" height="20">
+                    <text id="4:2790" name="2/6/2026" x="0" y="0" width="189.67164611816406" height="20" />
+                  </frame>
+                </frame>
+                <frame id="4:2791" name="Container" x="214.66165161132812" y="0" width="214.67164611816406" height="60">
+                  <frame id="4:2792" name="Label" x="12" y="12" width="190.67164611816406" height="16">
+                    <text id="4:2793" name="CHECKOUT" x="0" y="0" width="190.67164611816406" height="16" />
+                  </frame>
+                  <frame id="4:2794" name="Input" x="12" y="28" width="190.67164611816406" height="20">
+                    <text id="4:2795" name="2/11/2026" x="0" y="0" width="190.67164611816406" height="20" />
+                  </frame>
+                </frame>
+              </frame>
+              <frame id="4:2796" name="Container" x="1" y="62" width="429.3332824707031" height="60">
+                <frame id="4:2797" name="Label" x="12" y="12" width="405.3332824707031" height="16">
+                  <text id="4:2798" name="GUESTS" x="0" y="0" width="405.3332824707031" height="16" />
+                </frame>
+                <frame id="4:2799" name="Options" x="12" y="28" width="405.3332824707031" height="20">
+                  <frame id="4:2800" name="image" x="376.3299865722656" y="-0.5" width="21" height="21" />
+                  <frame id="4:2802" name="Container" x="0" y="0" width="405.3332824707031" height="20">
+                    <text id="4:2803" name="1 guest" x="0" y="0" width="405.3332824707031" height="20" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2804" name="Link" x="25" y="212" width="431.3332824707031" height="48">
+              <frame id="4:2805" name="Container" x="187.2666473388672" y="14" width="56.79999923706055" height="20">
+                <text id="4:2806" name="Text" x="0" y="0" width="56.79999923706055" height="20" />
+              </frame>
+            </frame>
+            <frame id="4:2807" name="Container" x="25" y="276" width="431.3332824707031" height="20">
+              <text id="4:2808" name="Text" x="135.8016357421875" y="0" width="159.72999572753906" height="20" />
+            </frame>
+            <frame id="4:2809" name="Price Breakdown" x="25" y="312" width="431.3332824707031" height="145">
+              <frame id="4:2810" name="Container" x="0" y="8" width="431.3332824707031" height="24">
+                <frame id="4:2811" name="Container" x="0" y="0" width="112.55999755859375" height="24">
+                  <text id="4:2812" name="Text" x="0" y="0" width="112.55999755859375" height="24" />
+                </frame>
+                <frame id="4:2813" name="Container" x="379.11328125" y="0" width="52.220001220703125" height="24">
+                  <text id="4:2814" name="Text" x="0" y="0" width="52.220001220703125" height="24" />
+                </frame>
+              </frame>
+              <frame id="4:2815" name="Container" x="0" y="40" width="431.3332824707031" height="24">
+                <frame id="4:2816" name="Container" x="0" y="0" width="137.86000061035156" height="24">
+                  <text id="4:2817" name="Text" x="0" y="0" width="137.86000061035156" height="24" />
+                </frame>
+                <frame id="4:2818" name="Container" x="385.123291015625" y="0" width="46.20000076293945" height="24">
+                  <text id="4:2819" name="Text" x="0" y="0" width="46.20000076293945" height="24" />
+                </frame>
+              </frame>
+              <frame id="4:2820" name="Container" x="0" y="72" width="431.3332824707031" height="24">
+                <frame id="4:2821" name="Container" x="0" y="0" width="92.5" height="24">
+                  <text id="4:2822" name="Text" x="0" y="0" width="92.5" height="24" />
+                </frame>
+                <frame id="4:2823" name="Container" x="392.79327392578125" y="0" width="38.529998779296875" height="24">
+                  <text id="4:2824" name="Text" x="0" y="0" width="38.529998779296875" height="24" />
+                </frame>
+              </frame>
+              <frame id="4:2825" name="Container" x="0" y="104" width="431.3332824707031" height="24">
+                <frame id="4:2826" name="Container" x="0" y="0" width="80.91000366210938" height="24">
+                  <text id="4:2827" name="Text" x="0" y="0" width="80.91000366210938" height="24" />
+                </frame>
+                <frame id="4:2828" name="Container" x="412.0032958984375" y="0" width="19.329999923706055" height="24">
+                  <text id="4:2829" name="Text" x="0" y="0" width="19.329999923706055" height="24" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4:2830" name="Container" x="25" y="473" width="431.3332824707031" height="24">
+              <frame id="4:2831" name="Container" x="0" y="0" width="133.97000122070312" height="24">
+                <text id="4:2832" name="Text" x="0" y="0" width="133.97000122070312" height="24" />
+              </frame>
+              <frame id="4:2833" name="Container" x="378.32330322265625" y="0" width="53" height="24">
+                <text id="4:2834" name="Text" x="0" y="0" width="53" height="24" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="4:2835" name="Button" x="0" y="538" width="481.3299865722656" height="18">
+            <frame id="4:2836" name="Container" x="176.72999572753906" y="1" width="16" height="16">
+              <vector id="4:2837" name="Icon" x="0" y="0" width="16" height="16" />
+            </frame>
+            <frame id="4:2838" name="Container" x="196.72999572753906" y="0" width="107.83999633789062" height="18">
+              <text id="4:2839" name="Text" x="0" y="0" width="107.83999633789062" height="18" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4:2840" name="Shared Footer" x="0" y="1785" width="1280" height="304">
+      <frame id="4:2841" name="Container" x="0" y="1" width="1280" height="303">
+        <frame id="4:2842" name="Container" x="40" y="48" width="1200" height="130">
+          <frame id="4:2843" name="Container" x="0" y="0" width="378.6666564941406" height="130">
+            <frame id="4:2844" name="Heading 3" x="0" y="0" width="378.6666564941406" height="18">
+              <text id="4:2845" name="Support" x="0" y="0" width="378.6666564941406" height="18" />
+            </frame>
+            <frame id="4:2846" name="Link" x="0" y="26" width="378.6666564941406" height="20">
+              <text id="4:2847" name="Help Center" x="0" y="0" width="378.6666564941406" height="20" />
+            </frame>
+            <frame id="4:2848" name="Link" x="0" y="54" width="378.6666564941406" height="20">
+              <text id="4:2849" name="AirCover" x="0" y="0" width="378.6666564941406" height="20" />
+            </frame>
+            <frame id="4:2850" name="Link" x="0" y="82" width="378.6666564941406" height="20">
+              <text id="4:2851" name="Disability support" x="0" y="0" width="378.6666564941406" height="20" />
+            </frame>
+            <frame id="4:2852" name="Link" x="0" y="110" width="378.6666564941406" height="20">
+              <text id="4:2853" name="Cancellation options" x="0" y="0" width="378.6666564941406" height="20" />
+            </frame>
+          </frame>
+          <frame id="4:2854" name="Container" x="410.6666564941406" y="0" width="378.66668701171875" height="130">
+            <frame id="4:2855" name="Heading 3" x="0" y="0" width="378.66668701171875" height="18">
+              <text id="4:2856" name="Hosting" x="0" y="0" width="378.66668701171875" height="18" />
+            </frame>
+            <frame id="4:2857" name="Link" x="0" y="26" width="378.66668701171875" height="20">
+              <text id="4:2858" name="Airbnb your home" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2859" name="Link" x="0" y="54" width="378.66668701171875" height="20">
+              <text id="4:2860" name="AirCover for Hosts" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2861" name="Link" x="0" y="82" width="378.66668701171875" height="20">
+              <text id="4:2862" name="Hosting resources" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2863" name="Link" x="0" y="110" width="378.66668701171875" height="20">
+              <text id="4:2864" name="Community Center" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+          </frame>
+          <frame id="4:2865" name="Container" x="821.3333740234375" y="0" width="378.66668701171875" height="130">
+            <frame id="4:2866" name="Heading 3" x="0" y="0" width="378.66668701171875" height="18">
+              <text id="4:2867" name="Airbnb" x="0" y="0" width="378.66668701171875" height="18" />
+            </frame>
+            <frame id="4:2868" name="Link" x="0" y="26" width="378.66668701171875" height="20">
+              <text id="4:2869" name="Newsroom" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2870" name="Link" x="0" y="54" width="378.66668701171875" height="20">
+              <text id="4:2871" name="Careers" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2872" name="Link" x="0" y="82" width="378.66668701171875" height="20">
+              <text id="4:2873" name="Investors" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+            <frame id="4:2874" name="Link" x="0" y="110" width="378.66668701171875" height="20">
+              <text id="4:2875" name="Gift cards" x="0" y="0" width="378.66668701171875" height="20" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4:2876" name="HorizontalBorder" x="40" y="210" width="1200" height="45">
+          <frame id="4:2877" name="Container" x="0" y="25" width="365.2799987792969" height="20">
+            <text id="4:2878" name="Text" x="0" y="0" width="365.2799987792969" height="20" />
+          </frame>
+          <frame id="4:2879" name="Container" x="1062.5" y="26" width="137.5" height="18">
+            <frame id="4:2880" name="Container" x="0" y="0" width="75.2300033569336" height="18">
+              <text id="4:2881" name="Text" x="0" y="0" width="75.2300033569336" height="18" />
+            </frame>
+            <frame id="4:2882" name="Container" x="91.2300033569336" y="0" width="46.27000045776367" height="18">
+              <text id="4:2883" name="Text" x="0" y="0" width="46.27000045776367" height="18" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that

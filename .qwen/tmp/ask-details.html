@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Details for the four open spec questions</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #222222;
+    background: #fcf9f8;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid #d6d4d3; }
+  h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: #6a6a6a; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 14px; background: #efeceb; padding: 1px 4px; border-radius: 3px; }
+  .lead { color: #474746; }
+  .card { background: #ffffff; border: 1px solid #d6d4d3; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: 2px; }
+  .tag.rec { background: #96002a; color: #ffffff; }
+  .tag.alt { background: #efeceb; color: #474746; }
+  .note { background: #fff7e8; border: 1px solid #e5c98a; border-radius: 10px; padding: 12px 18px; margin: 16px 0; }
+  .small { font-size: 14px; color: #6a6a6a; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { border: 1px solid #d6d4d3; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #efeceb; }
+</style>
+</head>
+<body>
+<main>
+<h1>Details for the four open spec questions</h1>
+<p class="lead">The main session waits for your answers to questions 9, 10, 11 and 12. This page explains each question. This page does not answer the questions. The choice stays with you.</p>
+
+<h3>How the specs use your answers</h3>
+<ul>
+  <li>The specs are four files in <code>my-docs/specs/</code>: <code>constitution.md</code>, <code>spec.md</code>, <code>plan.md</code>, <code>tasks.md</code>.</li>
+  <li>Each open question sits in the specs as a marker: <code>[NEEDS CLARIFICATION: …]</code>.</li>
+  <li>Your answer replaces the marker in every place that shows it.</li>
+  <li>The answer is also logged in <code>spec.md</code> under <code>Clarifications</code>, session 2026-12-13.</li>
+  <li>Step T001 in <code>tasks.md</code> says: answer every open question before the build starts. Open questions therefore block the website step.</li>
+</ul>
+
+<h3>Terms used on this page</h3>
+<ul>
+  <li><strong>The plan</strong> means your written document <code>my-docs/inbox/page-1-home.md</code>.</li>
+  <li><strong>The design</strong> means your exported picture <code>my-docs/Home.svg</code>.</li>
+  <li><strong>An open question</strong> means one <code>[NEEDS CLARIFICATION: …]</code> marker in the specs.</li>
+</ul>
+
+<h2>Question 9. Which three mood words describe the look?</h2>
+<h3>Background</h3>
+<ul>
+  <li>The constitution template has a field called <code>Mood words</code>.</li>
+  <li>The plan names no mood words.</li>
+  <li>There is no Figma link, so the kit holds no color or font tokens yet.</li>
+  <li>The marker sits in <code>constitution.md</code> line 38 and <code>plan.md</code> line 15.</li>
+</ul>
+<h3>Options</h3>
+<div class="card">
+  <h4>Clean and calm, like Home.svg <span class="tag alt">option A</span></h4>
+  <p>The specs record mood words that describe the design picture. The picture shows these traits:</p>
+  <ul>
+    <li>a beige page background, color <code>#FCF9F8</code>;</li>
+    <li>white cards on that background;</li>
+    <li>one red accent on the logo and the search button;</li>
+    <li>plain, short words.</li>
+  </ul>
+  <p>Impact: the constitution gains a look direction now. The question closes.</p>
+  <p>Risk: the words are a reading of the picture, not your own words. They may not match your intent.</p>
+</div>
+<div class="card">
+  <h4>Leave it out for now <span class="tag alt">option B</span></h4>
+  <p>The marker stays in both files. The look then comes only from Figma tokens later, in step T002.</p>
+  <p>Impact: no AI-derived words enter your specs.</p>
+  <p>Risk: the question stays open, so T001 stays open and blocks the build until you answer it later.</p>
+</div>
+<h3>Differences</h3>
+<p>Option A closes the question with words read from the design. Option B defers the question and adds no words.</p>
+<h3>Recommendation</h3>
+<p>Choose option A if you want no open question left before the build. Choose option B if you will send a Figma link soon and want only your own words in the specs. Option A is the faster path. Option B is the stricter path.</p>
+
+<h2>Question 10. What shows where pictures belong?</h2>
+<h3>Background</h3>
+<ul>
+  <li>The plan says the hero has a big background photo.</li>
+  <li>The plan says the stay cards and reservation cards have no pictures yet.</li>
+  <li>The header shows a logo and a profile picture.</li>
+  <li>The folder <code>my-assets/images/</code> holds only <code>README.md</code>. This is verified.</li>
+  <li>The design shows a flat dark block for the hero. It shows grey boxes for card pictures. It shows a vector logo mark and a dark circle for the profile.</li>
+  <li>The marker sits in <code>spec.md</code> line 75 and in two rows of the sections table in <code>plan.md</code>.</li>
+</ul>
+<h3>Options</h3>
+<div class="card">
+  <h4>No pictures for now, like Home.svg <span class="tag rec">recommended in the chat</span></h4>
+  <p>The page shows a dark block, grey boxes, the vector logo mark and a circle glyph.</p>
+  <p>Impact: the build finishes without any asset file. The page matches the design picture.</p>
+  <p>Risk: the page keeps a placeholder look until you add files. Adding files later is a separate change.</p>
+</div>
+<div class="card">
+  <h4>I will add files and tell you the names <span class="tag alt">option B</span></h4>
+  <p>You put image files into <code>my-assets/images/</code> yourself. You type the exact file names in the chat.</p>
+  <p>Impact: the page shows real pictures from the first build.</p>
+  <p>Risk: the build waits for your files. A wrong file name breaks the reference. The kit rule names a picture file only when you name it.</p>
+</div>
+<h3>Differences</h3>
+<p>Option A needs nothing from you now. Option B needs your files and your exact file names before the build.</p>
+<h3>Recommendation</h3>
+<p>Choose the first option. Your plan already says "No pictures yet", and the design shows placeholders. You can replace the placeholders later without changing any behaviour in the specs.</p>
+
+<h2>Question 11. How will you know the website works?</h2>
+<h3>Background</h3>
+<ul>
+  <li>The spec template accepts only goals that your documents state.</li>
+  <li>The plan states behaviours and layout rules. It states no goal sentence.</li>
+  <li>Therefore <code>spec.md</code> line 114 holds the marker for this question.</li>
+  <li>This question accepts several selections.</li>
+</ul>
+<h3>Options</h3>
+<div class="card">
+  <h4>The page behaves as written <span class="tag rec">recommended in the chat</span></h4>
+  <p>This turns section 4 of the plan into checks you can run:</p>
+  <ul>
+    <li>the search shows only matching cards, and shows "No stays found." when none match;</li>
+    <li>a clicked service tab, chip or Inspiration tab becomes selected and changes nothing else;</li>
+    <li>the heart turns full or empty and is not saved;</li>
+    <li>the reservation row scrolls sideways;</li>
+    <li>the sections appear top to bottom.</li>
+  </ul>
+  <p>Impact: step T012 gains a behaviour checklist for your browser check.</p>
+  <p>Risk: none beyond restating your own words.</p>
+</div>
+<div class="card">
+  <h4>It looks like Home.svg at 1440px <span class="tag alt">option B</span></h4>
+  <p>This adds a visual check against the design at a 1440px window. The kit has a compare command, <code>pnpm web:compare</code>.</p>
+  <p>Impact: layout drift becomes visible early.</p>
+  <p>Risk: the design artboard is 1280px wide with its own 40px inner padding, while your rule sets 80px margins at 1440px. A strict pixel match can fail on that difference. The tolerance of <code>pnpm web:compare</code> is not verified here.</p>
+</div>
+<div class="card">
+  <h4>Leave it out for now <span class="tag alt">option C</span></h4>
+  <p>The marker stays in <code>spec.md</code>. The specs then hold no success criteria.</p>
+  <p>Impact: nothing to check against at the end.</p>
+  <p>Risk: the question stays open and blocks T001.</p>
+</div>
+<h3>Differences</h3>
+<p>Option A checks behaviour. Option B checks appearance. Option C checks nothing.</p>
+<h3>Recommendation</h3>
+<p>Select option A and option B together. Your documents support both: section 4 gives the behaviours, and "For the rest, follow my Figma" with "Computer only, 1440px" gives the visual target. Option C leaves a blocking question open.</p>
+
+<h2>Question 12. What is the widest the content can get?</h2>
+<h3>Background</h3>
+<ul>
+  <li>Section 5 of the plan leaves "Widest content" empty.</li>
+  <li>The plan sets 80px side margins, 48px for Inspiration and Footer, on a 1440px screen.</li>
+  <li>80px margins at 1440px leave 1280px of content width.</li>
+  <li>The design artboard is 1280px wide. Its content column runs from x=40 to x=1240, so 1200px.</li>
+  <li>The two sources give different numbers, so <code>plan.md</code> line 54 holds the marker.</li>
+  <li>For reference, the stay cards in the design sit at x=40, 346, 652 and 958. Each card is 282px wide. The gap is 24px.</li>
+</ul>
+<h3>Options</h3>
+<div class="card">
+  <h4>No max width, fill between the margins <span class="tag rec">recommended in the chat</span></h4>
+  <p>The content width follows the window width. At 1440px the content is 1280px wide.</p>
+  <p>Impact: one simple rule, taken from your written margins only.</p>
+  <p>Risk: on a window wider than 1440px the cards stretch past the design proportions. Your rule "Computer only, 1440px" limits this case in practice.</p>
+</div>
+<div class="card">
+  <h4>1200px, like the design column <span class="tag alt">option B</span></h4>
+  <p>The content column keeps a fixed width of 1200px.</p>
+  <p>Impact: the proportions match the design picture most closely.</p>
+  <p>Risk: at 1440px with 80px margins, 1200px leaves 40px of empty space on each side. Your written rules do not mention that space.</p>
+</div>
+<div class="card">
+  <h4>1280px, like the artboard <span class="tag alt">option C</span></h4>
+  <p>The content column keeps a fixed width of 1280px.</p>
+  <p>Impact: at exactly 1440px this equals the first option.</p>
+  <p>Risk: on wider windows it caps the width, and the design never shows such a cap.</p>
+</div>
+<h3>Differences</h3>
+<table>
+  <tr><th>Option</th><th>Width at 1440px</th><th>Width above 1440px</th><th>Source of the number</th></tr>
+  <tr><td>No max width</td><td>1280px</td><td>grows with the window</td><td>your margin rule</td></tr>
+  <tr><td>1200px</td><td>1200px</td><td>1200px</td><td>measured in the design</td></tr>
+  <tr><td>1280px</td><td>1280px</td><td>1280px</td><td>design artboard width</td></tr>
+</table>
+<h3>Recommendation</h3>
+<p>Choose the first option. Your only written width rule is the margins. At your target size of 1440px the first and third options give the same result. The first option adds no number that your documents do not contain.</p>
+
+<h2>Sources and verification</h2>
+<h3>Verified in this session</h3>
+<ul>
+  <li><code>my-docs/inbox/page-1-home.md</code>: sections, behaviours and design rules, read in full.</li>
+  <li><code>my-docs/specs/constitution.md</code>, <code>spec.md</code>, <code>plan.md</code>: current markers, read by search. Four questions remain open.</li>
+  <li><code>my-assets/images/</code>: contains only <code>README.md</code>.</li>
+  <li><code>package.json</code>: defines <code>web:compare</code> as <code>node scripts/web-compare.mjs</code>.</li>
+  <li><code>my-docs/Home.svg</code>: artboard 1280 by 2171; page background <code>#FCF9F8</code>; hero overlay black at 0.65 opacity; card boxes at x=40, 346, 652, 958 with width 282; content column x=40 to x=1240.</li>
+  <li>Rendered pictures of the design: three slices, read as images. They supplied the Inspiration tab words, the place list, the footer link words and the card texts.</li>
+</ul>
+<h3>Not verified</h3>
+<ul>
+  <li>The compare tolerance of <code>pnpm web:compare</code>. This page only states that the command exists.</li>
+  <li>How the build renders a missing picture. The specs follow the design placeholders for now.</li>
+</ul>
+
+<div class="note">
+  <p>This page is information only. It changes no file in <code>my-docs/</code>. Answer the four questions in the main session when you are ready.</p>
+</div>
+
+<p class="small">Written in controlled English: one idea per sentence, active voice, short sentences, lists for three or more items.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* Checkbox — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma `Checkboxes with labels` 209:1419 · State(Hover/Focus) 는 CSS 의사클래스, Status·Size·Sub Text 는 prop(계획 §8). */
+
+.ds-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  font-family: var(--font-sans);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+/* Sub Text=On (208:3816): the row top-aligns and the text column gains Figma's 2px top offset. */
+.ds-checkbox--with-description {
+  align-items: flex-start;
+}
+
+/* The 24×24 box is the same in both sizes (208:3545 · 213:1746). */
+.ds-checkbox__control {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}
+
+/* The native input IS the box: white fill, 1px resting outline, radius 4.
+   Figma 에 Disabled 변형이 없어서 disabled 는 네이티브 속성만으로 처리하고 스타일은 넣지 않는다(계획 Q-04). */
+.ds-checkbox__field {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--border-width-thin) solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+/* Hover on an unchecked box (208:3828 · 213:1818 · 208:4027).
+   체크된 상자는 Hover 에서 차이가 없다(208:3874 · 213:1817 · 208:4025 는 Default 와 동일). */
+.ds-checkbox__field:hover:not(:checked):not(:disabled) {
+  border-color: var(--color-border-emphasis);
+}
+
+/* Focus (208:3873 · 208:3872 · 213:1816 · 213:1815 · 208:4024 · 208:4022): a 2px band 2px outside the box.
+   상자 radius 4 + offset 2 라서 밴드 바깥 radius 는 Figma 의 8 과 같다. */
+.ds-checkbox__field:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-thick);
+}
+
+/* The inner box of the focus variants darkens too (208:3563). */
+.ds-checkbox__field:focus-visible:not(:checked) {
+  border-color: var(--color-border-emphasis);
+}
+
+/* Checked (208:3829 …): solid ink fill. 원본 asset 의 masked 2px stroke 도 같은 색이라 별도 선이 필요 없다. */
+.ds-checkbox__field:checked {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+/* The white check glyph, shown only while checked. */
+.ds-checkbox__check {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ds-checkbox__field:checked ~ .ds-checkbox__check {
+  display: block;
+}
+
+.ds-checkbox__check-glyph {
+  fill: var(--color-on-secondary);
+}
+
+.ds-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+  cursor: pointer;
+}
+
+.ds-checkbox--with-description .ds-checkbox__text {
+  padding-top: calc(var(--spacing) * 0.5);
+}
+
+/* 208:3772 · 208:4019 — Medium label, 16pt Regular. */
+.ds-checkbox__label {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+/* Size=Small (213:1749 …): only the label shrinks to 12pt; the box stays 24×24. */
+.ds-checkbox--small .ds-checkbox__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+}
+
+/* Sub Text line (208:3773): 14pt detail tone, 320px wide in Figma. */
+.ds-checkbox__description {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+  max-width: calc(var(--spacing) * 80);
+}

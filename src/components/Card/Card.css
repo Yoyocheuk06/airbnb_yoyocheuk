@@ -1,0 +1,746 @@
+/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma `Card` 238:2378 · `Card type` 여섯 변형. 계획 Q-03: 표시 전용 부품이라 눌리는 요소가 없다. */
+/* 모든 레이어가 Figma 에서 leading-[normal] 이다. --leading-normal(1.5)은 측정된 상자를 바꾸므로 쓰지 않는다. */
+
+.ds-card {
+  position: relative;
+  font-family: var(--font-sans);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+/* 스타터의 포커스 링은 그대로 둔다. 이 부품에는 포커스 가능한 요소가 없어서 실제로는 그려지지 않는다(계획 §5). */
+.ds-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+/* ── 루트 크기: Figma 루트 프레임의 측정값 ── */
+
+/* 238:2494 · 303×387 */
+.ds-card--default {
+  width: calc(var(--spacing) * 75.75);
+  height: calc(var(--spacing) * 96.75);
+}
+
+/* 238:2379 · 319×268 */
+.ds-card--sleep {
+  width: calc(var(--spacing) * 79.75);
+  height: calc(var(--spacing) * 67);
+}
+
+/* 238:2383 · 373×532 */
+.ds-card--reservation {
+  width: calc(var(--spacing) * 93.25);
+  height: calc(var(--spacing) * 133);
+}
+
+/* 238:2420 · 477×509 */
+.ds-card--reservation-confirmation {
+  width: calc(var(--spacing) * 119.25);
+  height: calc(var(--spacing) * 127.25);
+}
+
+/* 238:2461 · 324×429 */
+.ds-card--discount {
+  width: calc(var(--spacing) * 81);
+  height: calc(var(--spacing) * 107.25);
+}
+
+/* 238:2517 · 327×289 */
+.ds-card--map {
+  width: calc(var(--spacing) * 81.75);
+  height: calc(var(--spacing) * 72.25);
+}
+
+/* ── 사진 영역 (Figma `image` 레이어) ── */
+
+.ds-card__image {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-placeholder);
+}
+
+/* 238:2495 · 303×287 */
+.ds-card--default .ds-card__image { height: calc(var(--spacing) * 71.75); }
+
+/* 238:2380 · 319×212 */
+.ds-card--sleep .ds-card__image { height: calc(var(--spacing) * 53); }
+
+/* 238:2462 · 324×308 */
+.ds-card--discount .ds-card__image { height: calc(var(--spacing) * 77); }
+
+/* 238:2518 · 327×289 — 카드 전체. Figma 가 루트에 준 그림자는 이 레이어가 모양을 만든다(계획 Q-08). */
+.ds-card--map .ds-card__image {
+  height: 100%;
+  box-shadow: var(--shadow-elevation-03);
+}
+
+/* 238:2460 · 124×106 thumbnail of the Reservation Confirmation Card */
+.ds-card__thumbnail {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 6);
+  width: calc(var(--spacing) * 31);
+  height: calc(var(--spacing) * 26.5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-placeholder);
+}
+
+/* ── 흰 패널 (238:2384 · 238:2421) ── */
+
+.ds-card__panel {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevation-03);
+}
+
+/* 238:2526 · Map Card 의 아래쪽 흰 패널 327×78 at 0,211 */
+.ds-card__map-panel {
+  position: absolute;
+  left: 0;
+  top: calc(var(--spacing) * 52.75);
+  width: 100%;
+  height: calc(var(--spacing) * 19.5);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* ── 하트와 Map 의 clear 버튼: 30% wash 는 토큰이 없어서 원본 값을 그대로 둔다(계획 Q-07) ── */
+
+.ds-card__heart {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  display: block;
+  overflow: visible;
+}
+
+/* 238:2496 · 263,16 */
+.ds-card--default .ds-card__heart { left: calc(var(--spacing) * 65.75); }
+
+/* 238:2465 · 284,16 */
+.ds-card--discount .ds-card__heart { left: calc(var(--spacing) * 71); }
+
+/* 238:2537 · 287,16 */
+.ds-card--map .ds-card__heart { left: calc(var(--spacing) * 71.75); }
+
+/* 238:2539 · 16,16 */
+.ds-card__clear {
+  position: absolute;
+  left: calc(var(--spacing) * 4);
+  top: calc(var(--spacing) * 4);
+  display: block;
+  overflow: visible;
+}
+
+/* ── 캐러셀 dots (Figma `ellipses` asset) ── */
+
+.ds-card__dots {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.ds-card__dot { fill: var(--color-indicator); }
+.ds-card__dot--active { fill: var(--color-indicator-active); }
+
+/* 238:2508 · 127,273 */
+.ds-card--default .ds-card__dots {
+  left: calc(var(--spacing) * 31.75);
+  top: calc(var(--spacing) * 68.25);
+}
+
+/* 238:2485 · 138,294 */
+.ds-card--discount .ds-card__dots {
+  left: calc(var(--spacing) * 34.5);
+  top: calc(var(--spacing) * 73.5);
+}
+
+/* 238:2519 · 139,193 */
+.ds-card--map .ds-card__dots {
+  left: calc(var(--spacing) * 34.75);
+  top: calc(var(--spacing) * 48.25);
+}
+
+/* ── Superhost 배지 (238:2463 / 238:2464) ── */
+
+.ds-card__badge {
+  position: absolute;
+  left: calc(var(--spacing) * 4);
+  top: calc(var(--spacing) * 4);
+  padding: var(--spacing) calc(var(--spacing) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+}
+
+/* ── 본문 텍스트 블록 (Figma `Location / Dates` + `Info`) ── */
+
+.ds-card__info {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+}
+
+/* 238:2498 · 0,303 */
+.ds-card--default .ds-card__info { top: calc(var(--spacing) * 75.75); }
+
+/* 238:2467 · 0,324 */
+.ds-card--discount .ds-card__info { top: calc(var(--spacing) * 81); }
+
+/* 238:2382 / 238:2381 · 0,228 — Sleep 은 제목과 한 줄의 간격만 있다(228 → 251, 4px). */
+.ds-card--sleep .ds-card__info {
+  top: calc(var(--spacing) * 57);
+  gap: 0;
+}
+
+/* 238:2527 / 238:2528 · 16,227 · Info 의 gap 12 */
+.ds-card--map .ds-card__info {
+  left: calc(var(--spacing) * 4);
+  top: calc(var(--spacing) * 56.75);
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-card__lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+}
+
+/* 제목: Default·Discount·Map 은 14pt Semibold (238:2500 · 238:2469 · 238:2529). */
+.ds-card__title {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+}
+
+/* Sleep 의 "Bedroom 2" (238:2382) 는 16pt 에 Figma 무게 510 — 토큰이 없어서 500 을 쓴다(계획 Q-06). */
+.ds-card--sleep .ds-card__title {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+}
+
+/* Confirmation 의 제목 (238:2458) 은 14pt Regular 이고 사진 오른쪽에 절대 배치된다. */
+.ds-card--reservation-confirmation .ds-card__title {
+  position: absolute;
+  left: calc(var(--spacing) * 40);
+  top: calc(var(--spacing) * 10.5);
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+/* 상세 줄: 238:2501 / 238:2502 · 238:2381 · 238:2470–238:2472 */
+.ds-card__detail {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+/* "Entire cabin" (238:2459) */
+.ds-card__subtitle {
+  position: absolute;
+  left: calc(var(--spacing) * 40);
+  top: calc(var(--spacing) * 6);
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  color: var(--color-text-secondary);
+}
+
+/* ── 가격 ── */
+
+/* Figma 는 "$289 night" 를 한 문단 안에서 공백으로 붙인다(238:2504). 그 공백 폭과 같은 gap 을 쓴다.
+   Reservation 의 238:2399 는 명시적으로 gap 4 · baseline 이다. */
+.ds-card__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing);
+  color: var(--color-text);
+}
+
+.ds-card__price-amount {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+}
+
+.ds-card__price-unit {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+/* 238:2401 "$440" 22pt Semibold + 238:2402 "night" 16pt Regular */
+.ds-card--reservation .ds-card__price-amount {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+}
+
+.ds-card--reservation .ds-card__price-unit {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+}
+
+/* 238:2396 + 238:2399 — Reservation 의 가격 머리: struck $500, $440, night */
+.ds-card__price-head {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 6);
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing);
+}
+
+/* 취소선 가격: Discount 238:2476 (14pt Semibold, text-detail) · Reservation 238:2397 (22pt Semibold, text-secondary) */
+.ds-card__original {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.ds-card--discount .ds-card__original {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  color: var(--color-text-detail);
+}
+
+.ds-card--reservation .ds-card__original {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* `Line 16` asset — 취소선 가격과 같은 색(currentColor)으로 긋는다. */
+.ds-card__strike {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* 238:2398 · 26px 상자의 y=13 */
+.ds-card__strike--thick { top: calc(var(--spacing) * 3.25); }
+
+/* 238:2477 · 17px 상자의 y=9 */
+.ds-card__strike--thin { top: calc(var(--spacing) * 2.25); }
+
+/* 가격 뒤의 추가 텍스트: "$120 total" (238:2480) · "Apr 17-22" (238:2533) */
+.ds-card__price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card__meta-text {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+/* `Ellipse 16` 구분점: 뒤에 오는 텍스트 색을 따른다. Reservation 만 본문 잉크색 (238:2407). */
+.ds-card__separator {
+  display: block;
+  flex: none;
+  overflow: visible;
+  color: var(--color-text-detail);
+}
+
+.ds-card--reservation .ds-card__separator { color: var(--color-text); }
+
+/* ── 별점 ── */
+
+.ds-card__rating {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+/* 238:2505 · 오른쪽 정렬(255 + 48 = 303), top 303 */
+.ds-card--default .ds-card__rating {
+  right: 0;
+  top: calc(var(--spacing) * 75.75);
+}
+
+/* 238:2481 · 오른쪽 정렬, top 324 */
+.ds-card--discount .ds-card__rating {
+  right: 0;
+  top: calc(var(--spacing) * 81);
+}
+
+/* 238:2534 · 16 안쪽 여백, top 227 */
+.ds-card--map .ds-card__rating {
+  right: calc(var(--spacing) * 4);
+  top: calc(var(--spacing) * 56.75);
+}
+
+/* 238:2403 · 209,30 */
+.ds-card--reservation .ds-card__rating {
+  left: calc(var(--spacing) * 52.25);
+  top: calc(var(--spacing) * 7.5);
+}
+
+/* 238:2447 · 160,113 · 그룹 사이 gap 8 */
+.ds-card--reservation-confirmation .ds-card__rating {
+  left: calc(var(--spacing) * 40);
+  top: calc(var(--spacing) * 28.25);
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-card__rating-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+/* Figma 는 13.9913×13.3556 별을 16×16 상자에 4.19% / 6.28% / 12.34% / 6.28% 로 넣는다. */
+.ds-card__star-box {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-card__star {
+  position: absolute;
+  inset: 4.19% 6.28% 12.34% 6.28%;
+  display: block;
+  overflow: visible;
+  color: var(--color-text);
+}
+
+.ds-card__rating-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text);
+}
+
+/* 리뷰 수: Discount "(484)" 는 본문 잉크색(238:2484), Reservation "337 reviews" (238:2408) 와 Confirmation "(110 reviews)" (238:2452) 는 text-detail. */
+.ds-card__reviews {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text);
+}
+
+.ds-card--reservation .ds-card__reviews,
+.ds-card--reservation-confirmation .ds-card__reviews {
+  color: var(--color-text-detail);
+}
+
+/* ── Superhost 배지 (Confirmation, 238:2454–238:2457) ── */
+
+.ds-card__superhost {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card__medal-box {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+/* 238:2456 · 12×15 at 2,0.5 inside the 16×16 white box */
+.ds-card__medal {
+  position: absolute;
+  left: calc(var(--spacing) * 0.5);
+  top: calc(var(--spacing) * 0.125);
+  display: block;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3.75);
+}
+
+.ds-card__superhost-label {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+/* ── Reservation 의 날짜·인원 상자 (238:2416 + 238:2417 + `Rectangle 2` 238:2409) ──
+   Figma 는 위쪽 두 칸을 거울 div 로, 아래쪽 칸을 2px masked stroke SVG 로 그린다.
+   세 레이어가 만드는 325×112 · 1px · r12 상자를 계획 §8 대로 한 상자로 합친다. */
+
+.ds-card__fields {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 18.5);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: calc(var(--spacing) * 81.25);
+  height: calc(var(--spacing) * 28);
+  border: var(--border-width-thin) solid var(--color-border-field);
+  border-radius: var(--radius-lg);
+}
+
+.ds-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  padding: calc(var(--spacing) * 3);
+}
+
+.ds-card__field + .ds-card__field:not(.ds-card__field--wide) {
+  border-left: var(--border-width-thin) solid var(--color-border-field);
+}
+
+.ds-card__field--wide {
+  grid-column: 1 / -1;
+  border-top: var(--border-width-thin) solid var(--color-border-field);
+}
+
+/* 238:2413–238:2415 · 10pt Semibold */
+.ds-card__field-caption {
+  font-family: var(--font-type-mirco-text-10pt-semibold);
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: var(--font-weight-type-mirco-text-10pt-semibold);
+  letter-spacing: var(--tracking-type-mirco-text-10pt-semibold);
+  color: var(--color-text);
+}
+
+/* 238:2410–238:2412 · 14pt Regular, text-detail */
+.ds-card__field-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+/* ── Reserve 블록 (238:2418, 안쪽 레이어) — 버튼이 아니다(계획 Q-03) ── */
+
+.ds-card__reserve {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 51);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 81.25);
+  height: calc(var(--spacing) * 12.75);
+  border-radius: var(--radius-md);
+  background-image: var(--gradient-card-1);
+}
+
+.ds-card__reserve-label {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  color: var(--color-on-primary);
+}
+
+/* 238:2385 · "You won’t be charged yet" — Reserve 블록 아래 중앙 */
+.ds-card__note {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 69);
+  width: calc(var(--spacing) * 81.25);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+/* ── 가격 표 (Reservation 238:2386–238:2395 · Confirmation 238:2422–238:2432 / 238:2423–238:2424) ── */
+
+.ds-card__rows {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* 238:2386 · 24,317 · 폭 325 */
+.ds-card--reservation .ds-card__rows {
+  top: calc(var(--spacing) * 79.25);
+  width: calc(var(--spacing) * 81.25);
+}
+
+/* 238:2422 · 24,294 · 폭 429 */
+.ds-card--reservation-confirmation .ds-card__rows {
+  top: calc(var(--spacing) * 73.5);
+  width: calc(var(--spacing) * 107.25);
+}
+
+/* Figma 는 라벨과 금액을 같은 y 에 양쪽 끝으로 맞춘다 (24 + 325 = 349, 24 + 429 = 453). */
+.ds-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+
+.ds-card__row-label {
+  font-family: var(--font-type-body-copy-16pt-regular-underlined);
+  font-size: var(--text-type-body-copy-16pt-regular-underlined);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular-underlined);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular-underlined);
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.ds-card__row-amount {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+/* 238:2392 "-$300" — Confirmation 의 같은 줄(238:2430)은 본문 잉크색이라 변형으로만 칠한다. */
+.ds-card__row-amount--discount { color: var(--color-success); }
+
+/* `Line 17` (238:2419) · `Line 20` (238:2445 / 238:2446 / 238:2425) — 1px border 색 가로줄.
+   원본은 325×1 / 429×1 SVG 라인이고, 여기서는 같은 위치·같은 색의 1px 테두리로 그린다. */
+.ds-card__divider {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-card--reservation .ds-card__divider {
+  top: calc(var(--spacing) * 116.25);
+  width: calc(var(--spacing) * 81.25);
+}
+
+.ds-card--reservation-confirmation .ds-card__divider {
+  top: calc(var(--spacing) * 38.5);
+  width: calc(var(--spacing) * 107.25);
+}
+
+.ds-card--reservation-confirmation .ds-card__divider--second { top: calc(var(--spacing) * 55); }
+.ds-card--reservation-confirmation .ds-card__divider--third { top: calc(var(--spacing) * 110.5); }
+
+.ds-card__total {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+
+/* 238:2390 + 238:2395 · 24,489 */
+.ds-card--reservation .ds-card__total {
+  top: calc(var(--spacing) * 122.25);
+  width: calc(var(--spacing) * 81.25);
+}
+
+/* 238:2423 + 238:2424 · 24,466 */
+.ds-card--reservation-confirmation .ds-card__total {
+  top: calc(var(--spacing) * 116.5);
+  width: calc(var(--spacing) * 107.25);
+}
+
+.ds-card__total-label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  color: var(--color-text);
+}
+
+/* Reservation 의 금액(238:2395) 은 Regular, Confirmation 의 금액(238:2424) 은 Semibold — Figma 의 실제 차이. */
+.ds-card__total-amount {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  color: var(--color-text);
+}
+
+.ds-card--reservation-confirmation .ds-card__total-amount {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+}
+
+/* 238:2433 · "Price details" 22pt Semibold */
+.ds-card__details-title {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 61);
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  color: var(--color-text);
+}
+
+/* 238:2435 + AirCover wordmark 238:2436 · 24,178 */
+.ds-card__protected {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 44.5);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card__protected-text {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  color: var(--color-text-detail);
+}
+
+.ds-card__logo {
+  display: block;
+  overflow: visible;
+}
+
+/* AirCover 워드마크는 두 색이다: 어두운 글자 → text, 브랜드 글자 → primary. 한 색으로 flattening 하지 않는다. */
+.ds-card__logo-ink { fill: var(--color-text); }
+.ds-card__logo-brand { fill: var(--color-primary); }

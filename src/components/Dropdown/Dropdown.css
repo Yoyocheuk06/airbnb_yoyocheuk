@@ -1,0 +1,222 @@
+/* Dropdown — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma `Drop Down` 233:1865 · State=Hover/Focus 는 CSS 의사클래스, Label·Icon·Loading 은 prop(계획 §8).
+   박스 높이는 Figma 측정값(51 / 61 / 69)으로 고정한다 — border-box 라서 Focus 의 2px border 도
+   안쪽으로 자라고 바깥 크기는 움직이지 않는다(233:1854 / 233:1855 / 233:1864). */
+
+.ds-dropdown {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: calc(var(--spacing) * 48);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-dropdown__field { position: relative; }
+
+/* 233:1753 — border 1px Neutral 06, radius 8, 좌우 padding 12, fill 없음(투명).
+   Figma 의 세로 padding 16 은 높이 51(=16+19+16)로 대신 고정하고 내용은 가운데 정렬한다. */
+.ds-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--spacing) * 12.75);
+  padding: 0 calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+/* Hover (233:1859 / 233:1861 / 233:1862) 는 Default 와 값·레이어 차이가 없어서 :hover 규칙이 없다(계획 Q-06). */
+
+.ds-dropdown__trigger:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* 오류는 테두리 색만이 아니라 두께로도 구분된다. */
+.ds-dropdown__trigger[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-thick);
+}
+
+/* Focus (233:1721 / 233:1694 / 233:1834) — Figma 는 박스 자신의 border 만 2px Shade 02 로 바꾸고
+   바깥 밴드나 래퍼를 그리지 않는다. invalid 보다 뒤에 두어 포커스가 보인다. */
+.ds-dropdown__trigger:focus-visible {
+  outline: none;
+  border-width: var(--border-width-thick);
+  border-color: var(--color-focus-ring);
+}
+
+/* Icon=On (233:1741) — padding 16 사방, 높이 61(=16+29+16). */
+.ds-dropdown--hasicon .ds-dropdown__trigger {
+  min-height: calc(var(--spacing) * 15.25);
+  padding: 0 calc(var(--spacing) * 4);
+}
+
+/* Label=On (233:1712) — 높이 69(=16+(14+4+19)+16). Label 과 Icon 이 함께면 이 값이 이긴다
+   (Figma 에 그 조합은 없고, 라벨 문단 37 이 아이콘 29 보다 커서 같은 높이가 된다). */
+.ds-dropdown--labelled .ds-dropdown__trigger {
+  min-height: calc(var(--spacing) * 17.25);
+}
+
+/* Loading (233:1733 / 233:1686 / 233:1846) — 라벨·카드 아이콘·chevron 없이 dots 만 가운데에,
+   border 1px 와 좌우 padding 12, 높이 51 로 돌아간다. */
+.ds-dropdown--loading .ds-dropdown__trigger {
+  min-height: calc(var(--spacing) * 12.75);
+  padding: 0 calc(var(--spacing) * 3);
+  justify-content: center;
+}
+
+/* 233:1743 — 40×29 상자에 2px stroke 가 넘친다(Figma 는 42×31 SVG 를 inset -3.45% / -2.5% 로 그림). */
+.ds-dropdown__cc {
+  display: block;
+  flex: none;
+  overflow: visible;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 7.25);
+  color: var(--color-border-strong);
+}
+
+/* 233:1714 — 라벨과 값 문단, 사이 4px. 값 줄이 남는 폭을 쓰고 chevron 이 오른쪽 끝에 남는다. */
+.ds-dropdown__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+/* 233:1715 — Body Copy/12pt Regular, Neutral 07. */
+.ds-dropdown__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: normal;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* 233:1755 — Body Copy/16pt Regular, Shade 02. Figma 는 placeholder 와 선택값을 같은 색으로 그린다. */
+.ds-dropdown__value,
+.ds-dropdown__placeholder {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* chevron 색은 트리거에서 상속한다(--color-text) — Figma 의 stroke #222222 와 같다. */
+.ds-dropdown__chevron {
+  display: block;
+  flex: none;
+  overflow: visible;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-dropdown__trigger[aria-expanded="true"] .ds-dropdown__chevron { transform: rotate(180deg); }
+
+/* Figma `ellipses` asset: 흰 점 · Neutral 06 점 · Shade 02 점. */
+.ds-dropdown__dots {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.ds-dropdown__dot { fill: var(--color-border-strong); }
+.ds-dropdown__dot--start { fill: var(--color-indicator-active); }
+.ds-dropdown__dot--end { fill: var(--color-text); }
+
+/* ── Figma "Menu / Open" 233:1943 · 520×183 ── */
+
+/* 233:1868 — the panel: white, thin Neutral 06 border, radius 8, Elevation 01, rows flush to its edge.
+   필드와 목록 사이 간격과 max-height·스크롤은 Figma 가 정의하지 않아 스타터 값을 보존한다(계획 §3). */
+.ds-dropdown__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--spacing));
+  left: 0;
+  right: 0;
+  max-height: calc(var(--spacing) * 60);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-elevation-01);
+  list-style: none;
+}
+
+/* 233:1899 / 233:1906 / 233:1928 — 행은 사방 padding 16 에 CC 아이콘(40×29)과 간격 16 이라 높이가 61 이 된다.
+   radius 가 없어서 첫 행의 tint 는 패널의 둥근 모서리에 맞게 잘린다. */
+.ds-dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  box-sizing: border-box;
+  padding: calc(var(--spacing) * 4);
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* #F7F7F7 바탕은 마우스·화살표가 올려둔 행이다(233:1899, 계획 Q-10). */
+.ds-dropdown__option[data-active] { background: var(--color-bg); }
+
+.ds-dropdown__option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 233:1903 — 이미 고른 행은 Figma 의 done 체크로 표시한다. Figma 에 다른 선행 행 스타일은 없다. */
+.ds-dropdown__check {
+  display: block;
+  flex: none;
+  overflow: visible;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  color: var(--color-text-detail);
+}
+
+.ds-dropdown__option[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-dropdown__help { font-size: var(--text-body-2); color: var(--color-text-secondary); }
+.ds-dropdown__help--invalid { color: var(--color-danger); }
+
+/* Figma 는 필드 높이 하나만 정의한다(계획 §3): size 는 API 로 남고 높이는 바꾸지 않는다. */
+
+.ds-dropdown--inline .ds-dropdown__trigger { border-color: transparent; background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-dropdown__chevron { transition: none; }
+}
